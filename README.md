@@ -21,7 +21,6 @@ In *Catapult Keep Away*, you command a horizontally moving catapult defending yo
 | Action | Input |
 | :--- | :--- |
 | **Move Catapult (Left / Right)** | `A` / `D` or `Left` / `Right` Arrow Keys |
-| **Pause / Resume** | `Esc` / `P` |
 
 ---
 
