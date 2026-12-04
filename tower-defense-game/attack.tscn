@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dbgwpiah3kvb7"]
+
+[ext_resource type="Script" uid="uid://bpa25inlme1p0" path="res://attack.gd" id="1_hvxpb"]
+
+[node name="attack" type="Area2D" unique_id=319957840]
+script = ExtResource("1_hvxpb")

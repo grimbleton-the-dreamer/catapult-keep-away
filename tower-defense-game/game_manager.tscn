@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bsxspf3dufbdo"]
+
+[ext_resource type="Script" uid="uid://2rggnmxdmyyt" path="res://game_manager.gd" id="1_70yv6"]
+[ext_resource type="PackedScene" uid="uid://b0efehuavobda" path="res://hud.tscn" id="2_smx3j"]
+
+[node name="game_manager" type="Node" unique_id=1502142812]
+script = ExtResource("1_70yv6")
+
+[node name="HUD" parent="." unique_id=126421993 instance=ExtResource("2_smx3j")]
+
+[node name="game_over" type="CenterContainer" parent="." unique_id=399463540]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="game_over" unique_id=1254881391]
+layout_mode = 2
+text = "Restart"
+
+[node name="Label" type="Label" parent="game_over" unique_id=745563099]
+layout_mode = 2
+text = "Game Over"

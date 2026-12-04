@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d15wt0u5q3itm"]
+
+[ext_resource type="Script" uid="uid://cw8pvdxdwvp2g" path="res://enemy_spawner.gd" id="1_ewhtn"]
+[ext_resource type="PackedScene" uid="uid://sj7jtkwcae63" path="res://walker_enemy.tscn" id="2_00s5r"]
+
+[node name="enemy_spawner" type="Node2D" unique_id=1427339523]
+script = ExtResource("1_ewhtn")
+enemy_scenes = Array[PackedScene]([ExtResource("2_00s5r")])

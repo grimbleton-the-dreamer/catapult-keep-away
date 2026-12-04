@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dgvm7woxyek4b"]
+
+[ext_resource type="PackedScene" uid="uid://dojygfx1d4boo" path="res://spawner.tscn" id="1_6ii2q"]
+[ext_resource type="PackedScene" uid="uid://bgmdur4mhbg7l" path="res://player.tscn" id="1_od0h0"]
+[ext_resource type="PackedScene" uid="uid://d15wt0u5q3itm" path="res://enemy_spawner.tscn" id="1_xdpsd"]
+[ext_resource type="PackedScene" uid="uid://sj7jtkwcae63" path="res://walker_enemy.tscn" id="2_gql8c"]
+[ext_resource type="PackedScene" uid="uid://ddd8vc2nx85kw" path="res://tracks.tscn" id="3_od0h0"]
+[ext_resource type="Script" uid="uid://c8cy7bsv2gcaa" path="res://player_mover.gd" id="4_vt2yd"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jjmso"]
+
+[node name="test_area" type="Node2D" unique_id=653936475]
+
+[node name="spawner2" parent="." unique_id=503795015 instance=ExtResource("1_6ii2q")]
+position = Vector2(50, -50)
+spawn_resource = ExtResource("2_gql8c")
+child_scale = 1.0
+
+[node name="spawner3" parent="." unique_id=843580750 instance=ExtResource("1_6ii2q")]
+position = Vector2(-50, -50)
+isActive = true
+spawn_resource = ExtResource("2_gql8c")
+child_scale = 1.0
+
+[node name="spawner" parent="." unique_id=753651174 instance=ExtResource("1_6ii2q")]
+position = Vector2(0, -50)
+isActive = true
+spawn_resource = ExtResource("2_gql8c")
+child_scale = 1.0
+
+[node name="enemy_spawner" parent="." unique_id=1427339523 instance=ExtResource("1_xdpsd")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1590421503]
+zoom = Vector2(10, 10)
+
+[node name="player" parent="." unique_id=71004760 instance=ExtResource("1_od0h0")]
+position = Vector2(-11, 29)
+scale = Vector2(0.73333335, 0.34779567)
+
+[node name="player_path" parent="." unique_id=212061656 instance=ExtResource("3_od0h0")]
+position = Vector2(-187, 25.000002)
+scale = Vector2(0.15, 0.195)
+
+[node name="player_mover" type="PathFollow2D" parent="player_path" unique_id=974871150]
+rotation = 0.0013157886
+rotates = false
+loop = false
+script = ExtResource("4_vt2yd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=493688897]
+modulate = Color(0, 0, 0, 1)
+z_index = -4096
+position = Vector2(-1.0000076, 0.9999962)
+scale = Vector2(134, 104.00001)
+texture = SubResource("PlaceholderTexture2D_jjmso")

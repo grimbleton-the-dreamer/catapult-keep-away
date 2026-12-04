@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cvkwc2llr3ila"]
+
+[ext_resource type="PackedScene" uid="uid://dojygfx1d4boo" path="res://spawner.tscn" id="1_336w7"]
+[ext_resource type="Script" uid="uid://xmhsg8lw6xn8" path="res://input_spawner.gd" id="2_b8v7t"]
+
+[node name="spawner" unique_id=503795015 instance=ExtResource("1_336w7")]
+script = ExtResource("2_b8v7t")
+input_trigger = ""
+child_scale = 0.5

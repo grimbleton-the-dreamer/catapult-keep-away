@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://sj7jtkwcae63"]
+
+[ext_resource type="PackedScene" uid="uid://enjhfe7ty67k" path="res://enemy.tscn" id="1_lwh3n"]
+[ext_resource type="PackedScene" uid="uid://dojygfx1d4boo" path="res://spawner.tscn" id="2_lwh3n"]
+
+[node name="enemy" unique_id=272798527 instance=ExtResource("1_lwh3n")]
+movement_speed = 10.0
+
+[node name="spawner" parent="." index="0" unique_id=503795015 instance=ExtResource("2_lwh3n")]
+
+[node name="HitBox" parent="." index="1" unique_id=1612907983]
+collision_layer = 1
+collision_priority = 0.0
+
+[node name="Health" parent="." index="2" unique_id=891278371]
+Max_HP = 5
+Current_HP = 5

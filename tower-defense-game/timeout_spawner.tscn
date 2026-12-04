@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dc6vqrp7gft0d"]
+
+[ext_resource type="PackedScene" uid="uid://dojygfx1d4boo" path="res://spawner.tscn" id="1_kp24i"]
+[ext_resource type="Script" uid="uid://b87w51gowx3o6" path="res://timeout_spawner.gd" id="2_xp6af"]
+
+[node name="spawner" unique_id=503795015 node_paths=PackedStringArray("spawn_timer") instance=ExtResource("1_kp24i")]
+script = ExtResource("2_xp6af")
+spawn_timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="." index="1" unique_id=1079698499]

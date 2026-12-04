@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://enjhfe7ty67k"]
+
+[ext_resource type="Script" uid="uid://ctw1uuyj15n3j" path="res://walker_enemy.gd" id="1_epg4t"]
+[ext_resource type="Script" uid="uid://ce1xqdnjuskyw" path="res://hitbox.gd" id="2_iifgy"]
+[ext_resource type="Script" uid="uid://besbux333rwgj" path="res://health.gd" id="3_epg4t"]
+[ext_resource type="Script" uid="uid://bpa25inlme1p0" path="res://attack.gd" id="4_3yqyl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjmso"]
+size = Vector2(12, 18)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jjmso"]
+
+[node name="enemy" type="Node2D" unique_id=272798527]
+script = ExtResource("1_epg4t")
+points = 500
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1612907983 node_paths=PackedStringArray("health_component")]
+collision_layer = 2
+script = ExtResource("2_iifgy")
+health_component = NodePath("../Health")
+metadata/_custom_type_script = "uid://ce1xqdnjuskyw"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=691444454]
+shape = SubResource("RectangleShape2D_jjmso")
+
+[node name="Sprite2D" type="Sprite2D" parent="HitBox" unique_id=1261493435]
+modulate = Color(0.92930305, 0.27111533, 0, 1)
+scale = Vector2(11.48, 17.96)
+texture = SubResource("PlaceholderTexture2D_jjmso")
+
+[node name="Health" type="Sprite2D" parent="." unique_id=891278371]
+script = ExtResource("3_epg4t")
+metadata/_custom_type_script = "uid://besbux333rwgj"
+
+[node name="Attack" type="Node2D" parent="." unique_id=1437213441]
+script = ExtResource("4_3yqyl")
+metadata/_custom_type_script = "uid://bpa25inlme1p0"

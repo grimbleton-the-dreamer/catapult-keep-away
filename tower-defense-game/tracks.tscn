@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ddd8vc2nx85kw"]
+
+[sub_resource type="Curve2D" id="Curve2D_bbhgv"]
+bake_interval = 0.01
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 760, 1, 0, 0, 0, 0, 760, 41, 0, 0, 0, 0, 1.0309556, 40.611107, 0, 0, 0, 0, 0, 82.81481, 0, 0, 0, 0, 767.03094, 81.22221)
+}
+point_count = 6
+
+[node name="Path2d" type="Path2D" unique_id=212061656]
+scale = Vector2(1, 1.295)
+curve = SubResource("Curve2D_bbhgv")

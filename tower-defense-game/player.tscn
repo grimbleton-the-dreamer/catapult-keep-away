@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bgmdur4mhbg7l"]
+
+[ext_resource type="Script" uid="uid://ws0ba1iq2pde" path="res://player.gd" id="1_hqtel"]
+[ext_resource type="Script" uid="uid://ce1xqdnjuskyw" path="res://hitbox.gd" id="1_vedim"]
+[ext_resource type="Script" uid="uid://besbux333rwgj" path="res://health.gd" id="2_stebd"]
+[ext_resource type="PackedScene" uid="uid://cvkwc2llr3ila" path="res://input_spawner.tscn" id="2_sweqy"]
+[ext_resource type="PackedScene" uid="uid://dgovwvk07idup" path="res://bullet.tscn" id="3_2hs0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2hs0m"]
+size = Vector2(16, 26.413647)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jjmso"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jjmso"]
+radius = 4.1231055
+
+[node name="player" type="CharacterBody2D" unique_id=71004760 node_paths=PackedStringArray("hitbox", "health")]
+collision_mask = 2
+script = ExtResource("1_hqtel")
+hitbox = NodePath("HitBox")
+health = NodePath("Health")
+
+[node name="spawner" parent="." unique_id=503795015 node_paths=PackedStringArray("spawn_timer") instance=ExtResource("2_sweqy")]
+position = Vector2(-0.99999994, -34.000008)
+scale = Vector2(0.8672657, 1.1882988)
+input_trigger = "ui_accept"
+spawn_timer = NodePath("Timer")
+spawn_resource = ExtResource("3_2hs0m")
+child_scale = 0.0
+
+[node name="Timer" type="Timer" parent="spawner" unique_id=2056848326]
+process_callback = 0
+wait_time = 0.25
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1948265481 node_paths=PackedStringArray("health_component")]
+scale = Vector2(1, 1.0221989)
+collision_mask = 2
+script = ExtResource("1_vedim")
+health_component = NodePath("../Health")
+metadata/_custom_type_script = "uid://ce1xqdnjuskyw"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2076659068]
+position = Vector2(0, -0.48914194)
+shape = SubResource("RectangleShape2D_2hs0m")
+
+[node name="Sprite2D" type="Sprite2D" parent="HitBox" unique_id=550972844]
+scale = Vector2(15.657537, 27.24309)
+texture = SubResource("PlaceholderTexture2D_jjmso")
+
+[node name="Health" type="Sprite2D" parent="." unique_id=1287593356]
+script = ExtResource("2_stebd")
+Max_HP = 5
+Current_HP = 5
+metadata/_custom_type_script = "uid://besbux333rwgj"
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1151776031]
+shape = SubResource("CircleShape2D_jjmso")
+disabled = true

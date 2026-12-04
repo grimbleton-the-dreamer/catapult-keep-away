@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4558w4655jt2"]
+
+[ext_resource type="Script" uid="uid://besbux333rwgj" path="res://health.gd" id="1_ledv5"]
+
+[node name="health" type="Sprite2D" unique_id=404352591]
+script = ExtResource("1_ledv5")
